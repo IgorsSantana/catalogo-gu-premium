@@ -84,3 +84,32 @@
  html{scroll-behavior:auto}
  *,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+/* O arraste dentro do modelo controla apenas o pote. */
+.has-jar .pack{display:none}
+.has-jar .depth{transform:none}
+#jar{
+  position:absolute;left:50%;top:50%;width:94%;height:auto;
+  transform:translate(-50%,-50%) rotate(-7deg);
+  clip-path:inset(0 15%);cursor:grab;touch-action:none;outline-offset:-20px;
+  filter:drop-shadow(8px 18px 13px #5d000759);
+}
+#jar:active{cursor:grabbing}
+#jar:focus-visible{clip-path:none;outline:2px dashed var(--gold);border-radius:50%}
+.jar-tools:not([hidden]){
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+  gap:8px;position:relative;margin:10px 0 18px;
+  font-size:13px;font-weight:700;
+}
+.jar-tools span{margin-right:5px}
+.jar-tools button{
+  border:1px solid #ffffff85;border-radius:30px;
+  padding:0 14px;min-height:42px;background:#78061f55;color:var(--paper);
+}
+.jar-tools #spinJar,.jar-tools button:hover{
+  color:#501513;background:var(--gold);border-color:var(--gold);
+}
+@media(max-width:600px){
+  .jar-tools span{width:100%;margin:0 0 2px}
+  .jar-tools button{padding:0 10px;font-size:12px}
+}

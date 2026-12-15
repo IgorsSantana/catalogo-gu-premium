@@ -177,7 +177,7 @@ $('.slider').addEventListener('keydown', event => {
 
 let start;
 scene.onpointerdown = event => {
-  start = [event.clientX,event.clientY];
+  start = event.target?.id==='jar' ? null : [event.clientX,event.clientY];
 };
 scene.onpointercancel = () => { start = null; };
 scene.onpointerup = event => {
@@ -192,7 +192,7 @@ scene.onpointerup = event => {
   }
 };
 scene.onpointermove = event => {
-  if (event.pointerType !== 'mouse' || reduced.matches) return;
+  if (scene.classList.contains('has-jar') || event.pointerType !== 'mouse' || reduced.matches) return;
   const r = scene.getBoundingClientRect();
   scene.style.setProperty('--ry', ((event.clientX-r.left)/r.width-.5)*28+'deg');
   scene.style.setProperty('--rx', (.5-(event.clientY-r.top)/r.height)*22+'deg');
@@ -201,3 +201,7 @@ scene.onpointerleave = () => {
   scene.style.removeProperty('--rx');
   scene.style.removeProperty('--ry');
 };
+
+if (typeof initJar === 'function') {
+  initJar().catch(error => console.warn('Vitrine usando foto do produto.',error));
+}

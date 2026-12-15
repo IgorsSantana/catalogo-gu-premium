@@ -12,7 +12,7 @@
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="mobile-first.css">
-  <link rel="stylesheet" href="vitrine.css">
+  <link rel="stylesheet" href="vitrine.css?v=3d2">
   <title>Doces Gu Premium | Catálogo 2026</title>
 </head>
 <body>
@@ -67,6 +67,13 @@
                 <img src="assets/amendoleite-recorte.webp" alt="Pote de Amendoleite" fetchpriority="high">
               </button>
             </div>
+            <canvas id="jar" hidden tabindex="0" aria-label="Pote de Amendoleite em 3D. Arraste ou use as setas para girar. Home volta à frente."></canvas>
+          </div>
+          <div class="jar-tools" hidden>
+            <span>Arraste para girar</span>
+            <button id="spinJar" type="button">↻ Girar em 3D</button>
+            <button id="resetJar" type="button">Frente</button>
+            <button type="button" data-details="amendoleite">Detalhes</button>
           </div>
           <div class="controls">
             <button aria-label="Produto anterior" data-step="-1"><svg class="icon"><use href="#i-arrow"/></svg></button>
@@ -135,6 +142,7 @@
 
   <div class="privacy-modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" aria-hidden="true" tabindex="-1"><div class="privacy-card"><button class="icon-btn privacy-close" type="button" id="privacyClose" aria-label="Fechar informações"><svg class="icon"><use href="#i-close"/></svg></button><h2 id="privacyTitle">Privacidade e informações</h2><p>Esta versão do catálogo não tem formulário, conta de usuário, sistema de pagamentos ou ferramentas de rastreamento instaladas. O catálogo funciona como vitrine e não armazena itens de carrinho nem dados de pedidos.</p><p>Ao clicar para falar com a marca, você é direcionado ao WhatsApp, sujeito às políticas desse serviço. Confira valores, alergênicos, ingredientes, informações de rótulo e disponibilidade diretamente com o fabricante antes da compra.</p><button class="btn btn-primary" type="button" id="privacyOk">Entendi <svg class="icon"><use href="#i-check"/></svg></button></div></div>
 
-  <script src="script.js" defer></script>
+  <script src="pote.js" defer></script>
+  <script src="script.js?v=3d2" defer></script>
 </body>
 </html>
