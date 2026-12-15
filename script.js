@@ -23,6 +23,18 @@ const PRODUCTS = [
     subtitle: 'Amendoim frito salgado sem pele, com alho. Pacote individual de 45 g.',
     description: 'Amendoim Frito Salgado Sem Pele com Alho, embalagem individual de 45 g, conforme o Catálogo Doces Gu Premium 2026. Pronto para lanches, porções e momentos de descontração. Consulte alergênicos, preço e disponibilidade.',
     image: 'assets/amendoim-frito-45g.webp', imageAlt: 'Pacote de Amendoim Frito Salgado sem pele com alho 45 g, com fundo transparente', theme: 'amendoim', label: 'Novidade no catálogo', notice: 'Embalagem individual de 45 g conforme catálogo 2026.'
+  },
+  {
+    id: 'amendoim-maca-do-amor', name: 'Amendoim Doce Praliné Maçã do Amor', category: 'doces', tags: ['doces', 'revenda'], categoryLabel: 'Linha de amendoins doces',
+    subtitle: 'Amendoim doce praliné sabor maçã do amor, em embalagem individual de 50 g.',
+    description: 'Amendoim Doce Praliné Maçã do Amor da Doces Gu Premium, com peso líquido de 50 g por embalagem, conforme o rótulo. Consulte ingredientes, alergênicos, preços e condições de revenda com a equipe.',
+    image: 'assets/amendoim-maca-do-amor-50g.webp', imageAlt: 'Conjunto de embalagens de Amendoim Doce Praliné Maçã do Amor de 50 g', theme: 'amendoim', label: 'Novidade no catálogo', notice: 'Embalagem individual de 50 g. Preço e disponibilidade sob consulta.'
+  },
+  {
+    id: 'amendoim-chocolate', name: 'Amendoim Doce de Chocolate', category: 'doces', tags: ['doces', 'revenda'], categoryLabel: 'Linha de amendoins doces',
+    subtitle: 'Amendoim doce de chocolate, em embalagem individual de 50 g.',
+    description: 'Amendoim Doce de Chocolate da Doces Gu Premium, com peso líquido de 50 g por embalagem, conforme o rótulo. Consulte ingredientes, alergênicos, preços e condições de revenda com a equipe.',
+    image: 'assets/amendoim-chocolate-50g.webp', imageAlt: 'Conjunto de embalagens de Amendoim Doce de Chocolate de 50 g', theme: 'amendoim', label: 'Novidade no catálogo', notice: 'Embalagem individual de 50 g. Preço e disponibilidade sob consulta.'
   }
 ];
 
