@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#a72f38">
+  <meta name="theme-color" content="#a11228">
   <meta name="description" content="Catálogo da Doces Gu Premium: Amendoleite, Paçoca Caseira Premium, Amendoim Frito Salgado 45 g e amendoins doces de Maçã do Amor e Chocolate 50 g. Consulte nosso catálogo e fale pelo WhatsApp.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Doces Gu Premium — doces para adoçar seu dia">
@@ -12,6 +12,7 @@
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="mobile-first.css">
+  <link rel="stylesheet" href="vitrine.css">
   <title>Doces Gu Premium | Catálogo 2026</title>
 </head>
 <body>
@@ -28,7 +29,6 @@
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 18v3h16v-3"/></symbol>
   </svg>
 
-  <div class="topline">O SABOR DA DOCES GU PREMIUM <span class="topline-dot">✦</span> ATENDIMENTO E REVENDA PELO WHATSAPP</div>
   <header class="site-header" id="topo">
     <div class="container nav-bar">
       <a class="nav-logo" href="#inicio" aria-label="Doces Gu Premium, voltar ao início"><img src="assets/logo.png" alt="Doces Gu Premium" width="180" height="64"></a>
@@ -39,51 +39,52 @@
         <a href="#contato">Contato</a>
       </nav>
       <div class="nav-actions">
+        <a class="talk" href="https://wa.me/5532999286097" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-chat"/></svg> WhatsApp</a>
         <button class="menu-toggle" type="button" id="mobileMenuBtn" aria-label="Abrir menu" aria-controls="navLinks" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="hero" id="inicio">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-line"></span> UM DOCE CONVITE</div>
-          <h1>Momentos bons ficam <em>mais doces.</em></h1>
-          <p>Tem sabor que a gente reconhece na primeira mordida. Descubra os doces da Gu Premium e escolha seu favorito para saborear ou revender.</p>
-          <div class="hero-ctas">
-            <a class="btn btn-primary" href="#catalogo">Explorar catálogo <svg class="icon"><use href="#i-arrow"/></svg></a>
-          </div>
-          <div class="hero-notes"><span><svg class="icon"><use href="#i-heart"/></svg> Doces para compartilhar</span><span class="notes-divider"></span><span><svg class="icon"><use href="#i-box"/></svg> Opções para revenda</span></div>
+    <section id="inicio" class="showroom">
+      <div class="container showcase">
+        <div class="intro">
+          <div class="kicker"><svg viewBox="0 0 32 32"><use href="#i-star"/></svg> Doces Gu Premium</div>
+          <h1>Momentos<br>mais <em>doces.<svg viewBox="0 0 300 26" aria-hidden="true"><path d="M4 23Q122 -8 296 13Q153 9 4 23" fill="currentColor"/></svg></em></h1>
+          <p>Da paçoca caseira ao amendoim crocante. Escolha seu favorito para saborear ou revender.</p>
+          <a class="explore" href="#catalogo">Explorar catálogo <svg class="icon"><use href="#i-arrow"/></svg></a>
         </div>
-        <div class="hero-visual">
-          <div class="hero-photo-wrap">
-            <div class="hero-blob"></div>
-            <img class="hero-photo" src="assets/amendoleite-recorte.webp" alt="Pote de Amendoleite Doces Gu Premium, com pedaços de doce de amendoim com leite" fetchpriority="high">
-            <div class="hero-float hero-float-top"><span>Doce de</span><strong>dar água<br>na boca!</strong><span class="float-star"><svg class="decorative-star" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span></div>
-            <div class="hero-float hero-float-bottom"><span class="badge-dot"></span> CONHEÇA O AMENDOLEITE</div>
+        <div class="slider" aria-label="Produtos em destaque" role="region" aria-roledescription="carrossel">
+          <div class="scene">
+            <div class="orbit" aria-hidden="true"></div>
+            <div class="depth">
+              <svg class="accents" viewBox="0 0 500 440" aria-hidden="true">
+                <path d="M94 128l-29 -8m37 -7L69 83m51 18l-9 -27M390 319l32 8m-44 9l21 21" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+                <path d="M385 65q2 27 23 30q-22 3 -23 29q-3 -26 -23 -29q21 -3 23 -30M84 260q3 19 17 21q-15 2 -17 21q-2 -19 -17 -21q15 -2 17 -21" fill="#ffd362"/>
+              </svg>
+              <i class="kernel k1"></i><i class="kernel k2"></i><i class="kernel k3"></i>
+              <button class="pack" data-details="amendoleite" aria-label="Ver detalhes de Amendoleite">
+                <img src="assets/amendoleite-recorte.webp" alt="Pote de Amendoleite" fetchpriority="high">
+              </button>
+            </div>
           </div>
-          <span class="hero-asterisk" aria-hidden="true"><svg class="decorative-star" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span>
+          <div class="controls">
+            <button aria-label="Produto anterior" data-step="-1"><svg class="icon"><use href="#i-arrow"/></svg></button>
+            <div aria-live="polite" aria-atomic="true"><strong id="flavor">Amendoleite</strong><div class="dots" aria-hidden="true"></div></div>
+            <button aria-label="Próximo produto" data-step="1"><svg class="icon"><use href="#i-arrow"/></svg></button>
+          </div>
         </div>
       </div>
-      <div class="hero-bottom-wave" aria-hidden="true"></div>
-    </section>
-
-    <section class="features" aria-label="Benefícios">
-      <div class="container features-grid">
-        <div><span class="feature-icon"><svg class="icon"><use href="#i-heart"/></svg></span><div><strong>Para adoçar o dia</strong><small>Descubra seus preferidos</small></div></div>
-        <div><span class="feature-icon"><svg class="icon"><use href="#i-box"/></svg></span><div><strong>Para seu negócio</strong><small>Formatos para revenda</small></div></div>
-        <div><span class="feature-icon"><svg class="icon"><use href="#i-chat"/></svg></span><div><strong>Fale com a equipe</strong><small>Orçamentos pelo WhatsApp</small></div></div>
-      </div>
+      <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff8ea" d="M0 47 Q210 -6 480 40 T990 42 T1440 32V80H0Z"/></svg>
     </section>
 
     <section class="catalog-section section-pad" id="catalogo">
       <div class="container">
         <div class="section-heading">
-          <div><span class="eyebrow dark">ESCOLHA SEU FAVORITO</span><h2>Nosso catálogo <span class="spark"><svg class="decorative-star" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span></h2><p>Cinco produtos da Doces Gu Premium, com as apresentações comerciais reunidas em um só lugar. Preços e disponibilidade sob consulta.</p></div>
+          <div><span class="eyebrow dark">ESCOLHA SEU FAVORITO</span><h2>Nosso catálogo <span class="spark"><svg class="decorative-star" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span></h2></div>
         </div>
         <div class="filters" role="group" aria-label="Filtrar produtos">
-          <button type="button" class="filter active" data-filter="todos" aria-pressed="true">Todos os produtos</button>
+          <button type="button" class="filter active" data-filter="todos" aria-pressed="true">Todos</button>
           <button type="button" class="filter" data-filter="doces" aria-pressed="false">Doces</button>
           <button type="button" class="filter" data-filter="salgados" aria-pressed="false">Salgados</button>
           <button type="button" class="filter" data-filter="revenda" aria-pressed="false">Para revenda</button>
@@ -106,7 +107,7 @@
     <section class="revenda-section section-pad" id="revenda">
       <div class="container revenda-wrap">
         <div class="revenda-copy"><span class="eyebrow light">PARA QUEM QUER REVENDER</span><h2>Mais sabor para o seu negócio.</h2><p>Quer ter os doces da Gu Premium no seu ponto de venda? Consulte nossa equipe sobre formatos de compra, condições comerciais e disponibilidade.</p>
-          <div class="revenda-info"><div><strong>4 espetos</strong><span>por caixa, conforme o catálogo</span></div><div><strong>30 unidades</strong><span>por espeto de paçoca</span></div></div>
+          <div class="revenda-info"><div><strong>4 espetos</strong><span>por caixa de paçoca</span></div><div><strong>30 unidades</strong><span>por espeto de paçoca</span></div></div>
           <a class="btn btn-yellow" href="https://wa.me/5532999286097?text=Ol%C3%A1%21%20Tenho%20interesse%20em%20revender%20Doces%20Gu%20Premium.%20Pode%20me%20passar%20as%20condi%C3%A7%C3%B5es%3F" target="_blank" rel="noopener noreferrer">Quero ser revendedor <svg class="icon"><use href="#i-arrow"/></svg></a>
         </div>
         <div class="revenda-visual"><img src="assets/caixa-revenda.webp" alt="Caixa de produtos Doces Gu Premium para revenda" loading="lazy"><span class="revenda-sticker">PARA SUA<br>LOJA <b><svg class="decorative-star" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></b></span></div>
@@ -117,7 +118,7 @@
       <div class="container faq-grid"><div class="faq-intro"><span class="eyebrow dark">PERGUNTAS FREQUENTES</span><h2>Tudo o que você precisa saber.</h2><p>Se ainda tiver alguma dúvida, nosso atendimento está a uma mensagem de distância.</p></div>
         <div class="faq-list">
           <details><summary>Como faço para pedir um orçamento? <span>+</span></summary><p>Clique em “Ver detalhes” para conhecer cada produto e converse diretamente com a equipe pelo WhatsApp para consultar preços, disponibilidade e condições de compra.</p></details>
-          <details><summary>Onde encontro os preços? <span>+</span></summary><p>Os valores não constam no material enviado. Consulte a equipe pelo WhatsApp para receber preços e condições atualizadas.</p></details>
+          <details><summary>Onde encontro os preços? <span>+</span></summary><p>Consulte a equipe pelo WhatsApp para receber preços e condições atualizadas.</p></details>
           <details><summary>Posso comprar para revender? <span>+</span></summary><p>Sim, o catálogo oferece opções para revenda. Consulte as condições e quantidades diretamente com a marca.</p></details>
           <details><summary>Quais são as apresentações da paçoca? <span>+</span></summary><p>A Paçoca Caseira Premium é um só produto, disponível no catálogo como unidade de 90 g, espeto com 30 unidades ou caixa com 4 espetos. As três apresentações, com fotos da unidade, do espeto e da caixa, estão nos detalhes da paçoca.</p></details>
           <details><summary>Vocês fazem entregas? <span>+</span></summary><p>Consulte as regiões atendidas, prazos e condições diretamente pelo WhatsApp.</p></details>

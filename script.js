@@ -130,7 +130,7 @@ document.addEventListener('keydown',e=>{
   const modal=[$('#productModal'),$('#privacyModal')].find(x=>x.classList.contains('open'));if(!modal)return;
   const elements=$$('button:not([disabled]), a[href]',modal).filter(x=>x.getClientRects().length>0);
   if(!elements.length)return;
-  const first=elements[0],last=elements.at(-1);
+  const first=elements[0],last=elements[elements.length-1];
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
  }
@@ -139,3 +139,65 @@ $('#mobileMenuBtn').addEventListener('click',()=>{const open=$('#navLinks').clas
 $$('#navLinks a').forEach(a=>a.addEventListener('click',()=>{$('#navLinks').classList.remove('open');$('#mobileMenuBtn').setAttribute('aria-expanded','false');}));
 $('#year').textContent=new Date().getFullYear();
 renderProducts();
+
+// Vitrine manual, sem temporizador para interromper a leitura.
+const showcase = PRODUCTS;
+const scene = $('.scene');
+const pack = $('.pack');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let current = 0;
+const dots = showcase.map(() => $('.dots').appendChild(document.createElement('i')));
+dots[0].className = 'current';
+
+function changeFlavor(step) {
+  dots[current].className = '';
+  current = (current + step + showcase.length) % showcase.length;
+  dots[current].className = 'current';
+  const product = showcase[current];
+  const photo = $('img', pack);
+  photo.src = product.image;
+  photo.alt = product.imageAlt;
+  pack.dataset.details = product.id;
+  pack.setAttribute('aria-label', 'Ver detalhes de ' + product.name);
+  $('#flavor').textContent = product.name.replace(/^Amendoim Doce (Praliné |de )/, '');
+  if (!reduced.matches && pack.animate) {
+    pack.getAnimations().forEach(animation => animation.cancel());
+    pack.animate([
+      {transform:'translateX(' + step*33 + '%) rotateY(' + step*65 + 'deg) scale(.7)',opacity:0},
+      {transform:'translateZ(65px) rotate(10deg)',opacity:1}
+    ], {duration:550,easing:'cubic-bezier(.16,.9,.26,1)'});
+  }
+}
+
+$$('[data-step]').forEach(btn => btn.onclick = () => changeFlavor(Number(btn.dataset.step)));
+$('.slider').addEventListener('keydown', event => {
+  if (event.key === 'ArrowRight') changeFlavor(1);
+  if (event.key === 'ArrowLeft') changeFlavor(-1);
+});
+
+let start;
+scene.onpointerdown = event => {
+  start = [event.clientX,event.clientY];
+};
+scene.onpointercancel = () => { start = null; };
+scene.onpointerup = event => {
+  if (!start) return;
+  const dx = event.clientX - start[0], dy = event.clientY - start[1];
+  start = null;
+  if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+    changeFlavor(dx < 0 ? 1 : -1);
+    const preventTap = e => e.stopPropagation();
+    scene.addEventListener('click', preventTap, {capture:true,once:true});
+    setTimeout(() => scene.removeEventListener('click',preventTap,true),350);
+  }
+};
+scene.onpointermove = event => {
+  if (event.pointerType !== 'mouse' || reduced.matches) return;
+  const r = scene.getBoundingClientRect();
+  scene.style.setProperty('--ry', ((event.clientX-r.left)/r.width-.5)*28+'deg');
+  scene.style.setProperty('--rx', (.5-(event.clientY-r.top)/r.height)*22+'deg');
+};
+scene.onpointerleave = () => {
+  scene.style.removeProperty('--rx');
+  scene.style.removeProperty('--ry');
+};
